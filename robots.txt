@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://jeshikoj.github.io/JJ/sitemap.xml

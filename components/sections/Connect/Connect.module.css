@@ -50,6 +50,17 @@
   line-height: 1.65;
   color: var(--ink-2);
 }
+.relocatePill {
+  display: inline-block;
+  margin: 16px auto 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--ph);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
 .ctaGroup {
   margin-top: 28px;
   display: flex;
@@ -145,6 +156,39 @@
 .sendBtn:hover {
   background: var(--accent);
   transform: translateY(-2px);
+}
+.formFallback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.fallbackActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fallbackLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--ph);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.fallbackLink:hover {
+  border-color: var(--ink);
+  background: #fff;
 }
 
 @media (max-width: 640px) {

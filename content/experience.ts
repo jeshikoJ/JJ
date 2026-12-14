@@ -1,4 +1,4 @@
-/* Professional experience — Jeshiko J (DevOps Engineer & Cloud Architect) */
+/* Professional experience — Jeshiko J (DevOps Engineer & AWS Cloud Engineer) */
 
 export type Role = {
   company: string;
@@ -23,31 +23,27 @@ export type Role = {
 
 export const ROLES: Role[] = [
   {
-    company: "DevOps & Cloud Engineering",
-    role: "DevOps Engineer & Cloud Architect",
-    type: "Full-time",
-    location: "Chennai, Tamil Nadu",
-    period: "Dec – Jun 2026",
+    company: "NoviTech R&D Pvt. Ltd.",
+    role: "Web Development Intern",
+    type: "Internship",
+    location: "Tamil Nadu, India",
+    period: "Jun 2023 – Jul 2023",
     summary:
-      "Architecting automated multi-cloud infrastructures on AWS, driving zero-downtime CI/CD pipelines via Docker, Kubernetes, Jenkins, Terraform, and Ansible.",
+      "Built 5+ responsive web applications with HTML5 and CSS3, adhering strictly to WCAG web accessibility standards.",
     achievements: [
-      "Engineered automated Jenkins master-slave CI/CD pipelines reducing software release cycles by 70%",
-      "Automated cloud infrastructure provisioning using Terraform and Ansible across AWS EC2, VPC, IAM, and Security Groups",
-      "Containerized microservices with Docker and Kubernetes, maintaining 99.9% system availability and zero-downtime deployments",
+      "Built 5+ responsive web applications with HTML5 and CSS3, following WCAG accessibility standards",
     ],
-    outcome: "70% faster deployments & 99.9% cloud infrastructure uptime",
-    skills: ["AWS", "DevOps", "Docker", "Kubernetes", "Jenkins", "Terraform", "Ansible", "Python", "Linux"],
-    color: "#141414",
+    outcome: "5+ WCAG-compliant responsive web applications delivered",
+    skills: ["HTML5", "CSS3", "WCAG Accessibility", "Responsive Design"],
+    color: "#0072E3",
     fg: "light",
     fr: {
-      role: "Ingénieur DevOps & Architecte Cloud",
+      role: "Stagiaire Développement Web",
       summary:
-        "Conception d'infrastructures multi-cloud automatisées sur AWS, pipelines CI/CD zéro indisponibilité avec Docker, Kubernetes, Jenkins, Terraform et Ansible.",
-      outcome: "Déploiements 70% plus rapides & 99,9% de disponibilité cloud",
+        "Développement de 5+ applications web réactives en HTML5 et CSS3, conformes aux normes d'accessibilité WCAG.",
+      outcome: "5+ applications web réactives conformes WCAG livrées",
       achievements: [
-        "Ingénierie de pipelines CI/CD Jenkins master-slave réduisant les cycles de livraison de 70%",
-        "Automatisation de l'infrastructure cloud avec Terraform et Ansible sur AWS EC2, VPC et IAM",
-        "Conteneurisation de microservices avec Docker et Kubernetes garantissant 99,9% de disponibilité",
+        "Création de 5+ applications web réactives avec HTML5 et CSS3 selon les standards WCAG",
       ],
     },
   },
@@ -58,54 +54,54 @@ export const ROLES: Role[] = [
     location: "Chennai, Tamil Nadu",
     period: "Aug 2024 – Sep 2024",
     summary:
-      "Architected and executed SDLC from requirements gathering to production deployment on AWS EC2, achieving a 30% reduction in operational overhead.",
+      "Deployed an application to AWS EC2 from requirements to production, designed database schemas and CRUD operations, and secured the cloud environment.",
     achievements: [
-      "Architected and executed full SDLC from requirements gathering to production cloud deployment on AWS EC2",
-      "Engineered resilient database schemas ensuring 100% data integrity and optimized CRUD operations",
-      "Orchestrated secure cloud infrastructure using granular IAM roles, Security Groups, and network VPC segmentation",
+      "Deployed an application to AWS EC2 from requirements to production; designed database schemas and CRUD operations",
+      "Set up IAM roles, security groups and VPC network segmentation to secure the cloud environment",
     ],
-    outcome: "30% reduction in operational overhead & 100% data integrity",
-    skills: ["AWS EC2", "IAM Roles", "VPC Segmentation", "Security Groups", "Database Design", "SDLC"],
+    outcome: "Production AWS EC2 deployment with VPC & IAM isolation",
+    skills: ["AWS EC2", "IAM Roles", "Security Groups", "VPC Segmentation", "Database Schemas", "CRUD"],
     color: "#FF9900",
     fg: "dark",
     fr: {
-      role: "Stagiaire en Intelligence Artificielle & Cloud",
+      role: "Stagiaire Intelligence Artificielle",
       summary:
-        "Architecture et exécution du SDLC de la collecte des besoins au déploiement de production sur AWS EC2, réduisant les coûts opérationnels de 30%.",
-      outcome: "Réduction de 30% du surcoût opérationnel & 100% d'intégrité de données",
+        "Déploiement d'une application sur AWS EC2 des exigences à la production, conception de schémas de base de données et sécurisation cloud.",
+      outcome: "Déploiement AWS EC2 en production avec isolation VPC & IAM",
       achievements: [
-        "Conception et exécution du SDLC complet jusqu'au déploiement de production sur AWS EC2",
-        "Ingénierie de schémas de base de données résilients garantissant 100% d'intégrité des données",
-        "Orchestration d'infrastructure cloud sécurisée avec rôles IAM, Security Groups et segmentation VPC",
+        "Déploiement complet d'une application sur AWS EC2, schémas de bases de données et opérations CRUD",
+        "Configuration des rôles IAM, groupes de sécurité et segmentation réseau VPC",
       ],
     },
   },
   {
-    company: "NoviTech R&D Pvt. Ltd.",
-    role: "Web Development Intern",
+    company: "Schoenen Dis LLP",
+    role: "DevOps Cloud Intern",
     type: "Internship",
-    location: "Tamil Nadu, India",
-    period: "Jun 2023 – Jul 2023",
+    location: "India",
+    period: "May 2026 – Present",
     summary:
-      "Engineered 5+ fully responsive web applications utilizing HTML5, CSS3, and JavaScript frameworks in strict alignment with WCAG accessibility standards.",
+      "Deploying and managing production applications on AWS EC2 using GitHub, Jenkins CI/CD, and Docker with webhook-triggered pipelines and least-privilege cloud security.",
     achievements: [
-      "Engineered 5+ fully responsive web applications utilizing modern HTML5, CSS3, and JavaScript frameworks",
-      "Enforced WCAG accessibility standards across all user interfaces, ensuring high usability across devices",
-      "Optimized frontend asset delivery and DOM performance for rapid mobile and desktop page renders",
+      "Deploy and manage applications on AWS EC2 using GitHub, Jenkins CI/CD and Docker",
+      "Build automated pipelines for build, test, containerize and deploy with GitHub webhook triggers",
+      "Configure AWS IAM, VPC, security groups and Linux servers following least-privilege practices",
+      "Troubleshoot deployment, networking and container issues to keep applications running reliably",
     ],
-    outcome: "5+ WCAG-compliant responsive web applications delivered",
-    skills: ["HTML5", "CSS3", "JavaScript", "WCAG Standards", "Responsive Web", "UI Design"],
-    color: "#0072E3",
+    outcome: "Automated AWS EC2 CI/CD delivery & least-privilege security",
+    skills: ["AWS EC2", "Jenkins CI/CD", "Docker", "GitHub Webhooks", "IAM & VPC", "Security Groups", "Linux"],
+    color: "#141414",
     fg: "light",
     fr: {
-      role: "Stagiaire Développement Web",
+      role: "Stagiaire Cloud DevOps",
       summary:
-        "Ingénierie de 5+ applications web réactives utilisant HTML5, CSS3 et JavaScript en conformité stricte avec les normes d'accessibilité WCAG.",
-      outcome: "5+ applications web réactives conformes WCAG livrées",
+        "Déploiement et gestion d'applications sur AWS EC2 via GitHub, Jenkins CI/CD et Docker avec pipelines déclenchés par webhooks et sécurité moindre privilège.",
+      outcome: "Livraison CI/CD automatisée sur AWS EC2 & sécurité moindre privilège",
       achievements: [
-        "Développement de 5+ applications web réactives avec HTML5, CSS3 et frameworks JS",
-        "Application des normes d'accessibilité WCAG garantissant une ergonomie optimale",
-        "Optimisation du rendu frontend et des temps de chargement multi-appareils",
+        "Déploiement et gestion d'applications sur AWS EC2 avec GitHub, Jenkins CI/CD et Docker",
+        "Création de pipelines automatisés (build, test, conteneurisation, déploiement) par webhooks GitHub",
+        "Configuration d'AWS IAM, VPC, groupes de sécurité et serveurs Linux selon le moindre privilège",
+        "Diagnostic et résolution des incidents de déploiement, réseau et conteneurs",
       ],
     },
   },

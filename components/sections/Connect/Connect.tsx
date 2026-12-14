@@ -9,6 +9,7 @@ import { gsap, EASE, prefersReducedMotion } from "@/lib/gsap";
 import Button from "@/components/ui/Button";
 import styles from "./Connect.module.css";
 import { useLang } from "@/lib/i18n";
+import { PERSON, assetUrl } from "@/lib/site";
 
 /* Official brand marks */
 const MARKS: Record<string, ReactNode> = {
@@ -22,13 +23,19 @@ const MARKS: Record<string, ReactNode> = {
       <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
     </svg>
   ),
+  phone: (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+    </svg>
+  ),
 };
 
-const EMAIL_ADDRESS = "chandranjeshiko@gmail.com";
+const EMAIL_ADDRESS = PERSON.email;
 
 const SOCIALS = [
-  { name: "LinkedIn", mark: "linkedin", href: "https://www.linkedin.com/in/jeshiko-j/" },
-  { name: "GitHub", mark: "github", href: "https://github.com/jeshikoJ" },
+  { name: "LinkedIn", mark: "linkedin", href: PERSON.sameAs[0] },
+  { name: "GitHub", mark: "github", href: PERSON.sameAs[1] },
+  { name: PERSON.phone, mark: "phone", href: `tel:${PERSON.phone}` },
   { name: "Direct Mail", glyph: "@", href: `mailto:${EMAIL_ADDRESS}?subject=Project%20Inquiry%20-%20Jeshiko%20J` },
 ] as const;
 
@@ -36,6 +43,8 @@ export default function Connect() {
   const root = useRef<HTMLElement>(null);
   const { t } = useLang();
   const [copied, setCopied] = useState(false);
+  const [msgCopied, setMsgCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -46,11 +55,19 @@ export default function Connect() {
     setTimeout(() => setCopied(false), 2500);
   };
 
+  const formattedSubject = `Portfolio Message from ${name || "Visitor"}`;
+  const formattedBody = `Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`;
+
+  const handleCopyMessage = () => {
+    navigator.clipboard.writeText(`To: ${EMAIL_ADDRESS}\nSubject: ${formattedSubject}\n\n${formattedBody}`);
+    setMsgCopied(true);
+    setTimeout(() => setMsgCopied(false), 2500);
+  };
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Message from ${name || 'Visitor'}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`);
-    window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(formattedBody)}`;
   };
 
   useEffect(() => {
@@ -92,8 +109,9 @@ export default function Connect() {
           <em className={styles.serif}>{t("connect.h2Em")}</em>
         </h2>
         <p className={styles.lede}>{t("connect.lede")}</p>
+        <p className={styles.relocatePill}>{t("connect.relocate")}</p>
 
-        {/* Email options row */}
+        {/* Email & resume options row */}
         <div className={styles.ctaGroup}>
           <Button href={`mailto:${EMAIL_ADDRESS}?subject=Inquiry%20for%20Jeshiko%20J`} variant="primary" arrow>
             {t("connect.cta")}
@@ -105,22 +123,26 @@ export default function Connect() {
             rel="noreferrer"
             className={styles.webMailBtn}
           >
-            Open in Gmail ↗
+            {t("connect.gmail")}
           </a>
 
           <button type="button" onClick={handleCopyEmail} className={styles.copyBtn}>
-            {copied ? "Copied! ✓" : "Copy Email 📋"}
+            {copied ? t("connect.copied") : t("connect.copyEmail")}
           </button>
+
+          <a href={assetUrl("/resume")} className={styles.webMailBtn}>
+            {t("connect.resume")}
+          </a>
         </div>
       </div>
 
       {/* Interactive Quick Message Form */}
       <form className={styles.contactForm} onSubmit={handleFormSubmit}>
-        <h3 className={styles.formTitle}>Send a Quick Message</h3>
+        <h3 className={styles.formTitle}>{t("connect.formTitle")}</h3>
         <div className={styles.formGrid}>
           <input
             type="text"
-            placeholder="Your Name"
+            placeholder={t("connect.namePh")}
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -128,7 +150,7 @@ export default function Connect() {
           />
           <input
             type="email"
-            placeholder="Your Email"
+            placeholder={t("connect.emailPh")}
             value={senderEmail}
             onChange={(e) => setSenderEmail(e.target.value)}
             required
@@ -136,7 +158,7 @@ export default function Connect() {
           />
         </div>
         <textarea
-          placeholder="Your Message or Project Details..."
+          placeholder={t("connect.msgPh")}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required
@@ -144,8 +166,27 @@ export default function Connect() {
           className={styles.textarea}
         />
         <button type="submit" className={styles.sendBtn}>
-          Send Message →
+          {t("connect.send")}
         </button>
+
+        {submitted && (
+          <div className={styles.formFallback} role="status">
+            <span>{t("connect.sentHint")}</span>
+            <div className={styles.fallbackActions}>
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}&su=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(formattedBody)}`}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.fallbackLink}
+              >
+                {t("connect.gmail")}
+              </a>
+              <button type="button" onClick={handleCopyMessage} className={styles.fallbackLink}>
+                {msgCopied ? t("connect.msgCopied") : t("connect.copyMsg")}
+              </button>
+            </div>
+          </div>
+        )}
       </form>
 
       {/* social cards */}

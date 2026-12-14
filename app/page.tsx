@@ -35,11 +35,11 @@ export default function Home() {
           <DesignStack />
         </Scene>
 
-        <Scene order={6} runway={4.5} id="work">
+        <Scene order={6} runway={6} id="work">
           <Work />
         </Scene>
 
-        <Scene order={7} runway={4.4} id="experience">
+        <Scene order={7} runway={3.6} id="experience" pinOnMobile>
           <Experience />
         </Scene>
 

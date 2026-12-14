@@ -9,12 +9,12 @@ import { useLang } from "@/lib/i18n";
 import { assetUrl } from "@/lib/site";
 
 const STATS_LEFT = [
-  { n: 3, suffix: "+", key: "stat.projects", icon: "/images/icons/projects.png" },
+  { n: 5, suffix: "", key: "stat.projects", icon: "/images/icons/projects.png" },
   { n: 2025, suffix: "", key: "stat.years", icon: "/images/icons/years.png" },
 ];
 const STATS_RIGHT = [
-  { n: 6, suffix: "", key: "stat.countries", icon: "/images/icons/countries.png" },
-  { n: 100, suffix: "%", key: "stat.satisfaction", icon: "/images/icons/satisfaction.png" },
+  { n: 5, suffix: "", key: "stat.countries", icon: "/images/icons/countries.png" },
+  { n: 70, suffix: "%", key: "stat.satisfaction", icon: "/images/icons/satisfaction.png" },
 ];
 
 /* ambient particles — position (vw/vh %), size px, tone */
@@ -205,7 +205,14 @@ export default function Hero() {
           <Button href="#about" variant="ghost" lead={<span className={styles.play}>▶</span>}>
             {t("hero.cta2")}
           </Button>
+          <Button href={assetUrl("/resume")} variant="ghost" arrow>
+            {t("hero.ctaResume")}
+          </Button>
         </div>
+        <p className={styles.availability}>
+          <span className={styles.availDot} aria-hidden="true" />
+          {t("hero.availability")}
+        </p>
       </div>
 
       {/* ---- Stage ---- */}
@@ -223,7 +230,7 @@ export default function Hero() {
           <Image
             className={styles.portrait}
             src={assetUrl("/images/portrait.png")}
-            alt="Jeshiko J — DevOps Engineer & Cloud Architect"
+            alt="Jeshiko J — DevOps Engineer & AWS Cloud Engineer"
             width={554}
             height={573}
             priority

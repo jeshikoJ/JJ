@@ -3,7 +3,10 @@
    everything (sitemap, robots, OG, JSON-LD) follows automatically. */
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production"
+    ? "https://jeshikoj.github.io/JJ"
+    : "http://localhost:3000");
 
 export const BASE_PATH = process.env.NODE_ENV === "production" ? "/JJ" : "";
 
@@ -16,14 +19,14 @@ export function assetUrl(path: string): string {
 
 export const PERSON = {
   name: "Jeshiko J",
-  jobTitle: "DevOps Engineer & Cloud Architect",
+  jobTitle: "DevOps Engineer & AWS Cloud Engineer",
   email: "chandranjeshiko@gmail.com",
   phone: "+91-7395881571",
-  location: "Chennai, Tamil Nadu, India",
+  location: "Kanyakumari, Tamil Nadu, India",
   /* profile URLs as supplied */
   sameAs: [
     "https://www.linkedin.com/in/jeshiko-j/",
     "https://github.com/jeshikoJ",
-    "https://jeshikoJ.github.io",
+    "https://jeshikoj.github.io/JJ",
   ],
 };

@@ -1,6 +1,6 @@
-# Jeshiko J — DevOps Engineer & Cloud Architect Portfolio
+# Jeshiko J — DevOps Engineer & AWS Cloud Engineer Portfolio
 
-Personal portfolio of **Jeshiko J**, DevOps Engineer & Cloud Architect based in Chennai, Tamil Nadu, India. A single-page cinematic experience featuring AWS Cloud Architecture, CI/CD Automation, Terraform, Docker, and Kubernetes.
+Personal portfolio of **Jeshiko J**, DevOps & AWS Cloud Engineer from Kanyakumari, Tamil Nadu, India (open to relocate: Chennai, Bangalore, Coimbatore, UAE). A single-page cinematic experience featuring AWS & Azure Cloud Infrastructure, CI/CD Automation, Docker, Kubernetes, Terraform, Ansible, and PM2-managed production systems.
 
 **Live Site:** [https://jeshikoJ.github.io/JJ/](https://jeshikoJ.github.io/JJ/)  
 **Profiles:** [LinkedIn](https://www.linkedin.com/in/jeshiko-j/) · [GitHub](https://github.com/jeshikoJ)

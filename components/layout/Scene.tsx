@@ -40,6 +40,7 @@ export default function Scene({
   order,
   id,
   keepOnMobile = false,
+  pinOnMobile = false,
 }: {
   children: ReactNode;
   /** extra scroll length, in viewport heights, for scroll-driven interiors */
@@ -54,11 +55,15 @@ export default function Scene({
    * frame would clip a tall stacked layout — see Scene.module.css.
    */
   keepOnMobile?: boolean;
+  /** Pin this scene on mobile screens as well so interactive decks can animate. */
+  pinOnMobile?: boolean;
 }) {
   return (
     <>
       <div
-        className={`${styles.hold} ${keepOnMobile ? styles.keepFrame : ""}`}
+        className={`${styles.hold} ${keepOnMobile ? styles.keepFrame : ""} ${
+          pinOnMobile ? styles.pinMobileHold : ""
+        }`}
         data-scene={id ?? String(order)}
         style={{ zIndex: order }}
       >
@@ -66,7 +71,9 @@ export default function Scene({
       </div>
       {runway > 0 && (
         <div
-          className={`${styles.runway} ${keepOnMobile ? styles.keepRunway : ""}`}
+          className={`${styles.runway} ${keepOnMobile ? styles.keepRunway : ""} ${
+            pinOnMobile ? styles.pinMobileRunway : ""
+          }`}
           data-runway={id ?? String(order)}
           style={{ height: `calc(${runway} * 100svh)` }}
           aria-hidden="true"

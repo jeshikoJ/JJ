@@ -3,15 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useLang } from "@/lib/i18n";
+import { assetUrl } from "@/lib/site";
 import styles from "./Nav.module.css";
 
 /* `#home` resolves to the very top of the document (see lib/lenis.ts), so
    Home always returns to the true beginning of the portfolio. */
 const LINKS = [
-  { key: "nav.home", href: "#home", watch: null },
-  { key: "nav.about", href: "#about", watch: "about" },
-  { key: "nav.work", href: "#work", watch: "work" },
-  { key: "nav.contact", href: "#contact", watch: "contact" },
+  { key: "nav.home", href: "#home", watch: null, isHome: true },
+  { key: "nav.about", href: "#about", watch: "about", isHome: false },
+  { key: "nav.work", href: "#work", watch: "work", isHome: false },
+  { key: "nav.resume", href: assetUrl("/resume"), watch: null, isHome: false },
+  { key: "nav.contact", href: "#contact", watch: "contact", isHome: false },
 ];
 
 export default function Nav() {
@@ -104,7 +106,7 @@ export default function Nav() {
 
         <nav className={styles.links} aria-label="Primary">
           {LINKS.map((l) => {
-            const isOn = l.watch === active;
+            const isOn = l.watch !== null ? l.watch === active : l.isHome && active === null;
             return (
               <a
                 key={l.key}
@@ -143,17 +145,20 @@ export default function Nav() {
         hidden={!menuOpen}
       >
         <nav aria-label="Primary mobile">
-          {LINKS.map((l) => (
-            <a
-              key={l.key}
-              href={l.href}
-              className={l.watch === active ? styles.sheetOn : ""}
-              aria-current={l.watch === active ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {t(l.key)}
-            </a>
-          ))}
+          {LINKS.map((l) => {
+            const isOn = l.watch !== null ? l.watch === active : l.isHome && active === null;
+            return (
+              <a
+                key={l.key}
+                href={l.href}
+                className={isOn ? styles.sheetOn : ""}
+                aria-current={isOn ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {t(l.key)}
+              </a>
+            );
+          })}
         </nav>
       </div>
       <button

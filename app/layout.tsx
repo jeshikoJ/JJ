@@ -31,12 +31,12 @@ const caveat = Caveat({
 });
 
 const DESCRIPTION =
-  "DevOps Engineer & Cloud Architect specializing in AWS infrastructure automation, CI/CD pipeline design, Terraform, Docker, Kubernetes, and system reliability engineering. Based in Chennai, Tamil Nadu.";
+  "DevOps and AWS Cloud Engineer with 1 year of hands-on experience in cloud deployment, CI/CD automation, Docker, Kubernetes, Terraform, Ansible, AWS, and Azure Linux servers. B.E. CSE graduate (2025) based in Kanyakumari, Tamil Nadu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jeshiko J — DevOps Engineer & Cloud Architect",
+    default: "Jeshiko J — DevOps Engineer & AWS Cloud Engineer",
     template: "%s",
   },
   description: DESCRIPTION,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     apple: assetUrl("/apple-touch-icon.png"),
   },
   openGraph: {
-    title: "Jeshiko J — DevOps Engineer & Cloud Architect",
+    title: "Jeshiko J — DevOps Engineer & AWS Cloud Engineer",
     description: DESCRIPTION,
     url: SITE_URL,
     siteName: "Jeshiko J — Portfolio",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jeshiko J — DevOps Engineer & Cloud Architect",
+    title: "Jeshiko J — DevOps Engineer & AWS Cloud Engineer",
     description: DESCRIPTION,
   },
 };
@@ -70,7 +70,7 @@ const personJsonLd = {
   jobTitle: PERSON.jobTitle,
   email: `mailto:${PERSON.email}`,
   telephone: PERSON.phone,
-  address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  address: { "@type": "PostalAddress", addressLocality: "Kanyakumari", addressRegion: "Tamil Nadu", addressCountry: "IN" },
   url: SITE_URL,
   sameAs: PERSON.sameAs,
 };

@@ -1,0 +1,238 @@
+/* ============ RESUME — print-ready CV sheet ============ */
+
+.page {
+  min-height: 100svh;
+  background: #f5f5f7;
+  padding-bottom: 72px;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 44px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.back {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+.back:hover {
+  color: var(--ink);
+}
+
+.barRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.printBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+.printBtn:hover {
+  background: var(--ink);
+  transform: translateY(-1px);
+}
+
+.sheet {
+  max-width: 860px;
+  margin: 36px auto 0;
+  padding: 48px 54px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -20px rgba(20, 20, 20, 0.12);
+}
+
+.head {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.name {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.role {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.loc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.links {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.sec {
+  margin-top: 22px;
+}
+
+.sec h2 {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid #d4d4d8;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skillRow {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.skillRow dt {
+  display: inline;
+  font-weight: 800;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.skillRow dd {
+  display: inline;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.entryTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.entryTop span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.projLink {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 46, 15, 0.4);
+  text-underline-offset: 3px;
+}
+.projLink:hover {
+  color: var(--accent);
+}
+.projTags {
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.entry ul {
+  margin: 6px 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.entry li + li {
+  margin-top: 3px;
+}
+
+.projLine,
+.coursework,
+.certLine {
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .bar {
+    padding: 12px 18px;
+  }
+  .sheet {
+    margin: 18px 12px 0;
+    padding: 28px 20px;
+  }
+  .entryTop {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media print {
+  .page {
+    background: #fff;
+    padding: 0;
+  }
+  .noPrint {
+    display: none !important;
+  }
+  .sheet {
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+  }
+  .projLink {
+    text-decoration: none;
+  }
+}

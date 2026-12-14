@@ -37,9 +37,9 @@ const DEPTH = 3; /* panels rendered behind the active one — depth/context */
    negative Z into DOWNWARD screen movement, which cancels much of the upward
    offset. UP is therefore sized so the RENDERED gap still exceeds the 46px
    identity strip — that is what keeps text from ever colliding. */
-const UP = 74; /* each waiting panel sits this much higher */
-const RIGHT = 26; /* …and this much further right → diagonal */
-const BACK = 96; /* …and this much deeper in Z */
+const UP = 62; /* each waiting panel sits this much higher */
+const RIGHT = 24; /* …and this much further right → diagonal */
+const BACK = 92; /* …and this much deeper in Z */
 const TILT = 6; /* rotateX on the stage: the trapezoid read */
 
 export default function Experience() {
@@ -52,13 +52,15 @@ export default function Experience() {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1001px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const boards = gsap.utils.toArray<HTMLElement>(`.${styles.board}`);
       const navItems = gsap.utils.toArray<HTMLElement>(`.${styles.navItem}`);
       const counter = el.querySelector<HTMLElement>(`.${styles.count}`);
       const tint = el.querySelector<HTMLElement>(`.${styles.tint}`);
       const n = boards.length;
       let active = -1;
+
+      const isMobile = () => window.matchMedia("(max-width: 1000px)").matches;
 
       el.classList.add(styles.deckMode);
 
@@ -72,6 +74,12 @@ export default function Experience() {
       };
 
       const place = (p: number) => {
+        const mobile = isMobile();
+        const up = mobile ? 36 : UP;
+        const right = mobile ? 8 : RIGHT;
+        const back = mobile ? 60 : BACK;
+        const leaveY = mobile ? 115 : 170;
+
         for (let i = 0; i < n; i++) {
           const d = i - p; /* >0 waiting · 0 active · <0 leaving */
           const b = boards[i];
@@ -86,18 +94,18 @@ export default function Experience() {
             /* waiting: up + right + back, progressively compressed */
             const k = Math.min(d, DEPTH);
             b.style.transform =
-              `translate3d(${(k * RIGHT).toFixed(1)}px, ${(-k * UP).toFixed(1)}px, ${(-k * BACK).toFixed(1)}px)` +
+              `translate3d(${(k * right).toFixed(1)}px, ${(-k * up).toFixed(1)}px, ${(-k * back).toFixed(1)}px)` +
               ` scale(${(1 - k * 0.028).toFixed(3)})`;
             b.style.opacity = String(Math.max(0, 1 - k * 0.16));
             b.style.filter = k > 1.2 ? `blur(${Math.min(3, (k - 1.2) * 1.2).toFixed(2)}px)` : "";
             b.style.zIndex = String(200 - Math.round(k * 10));
           } else {
-            /* leaving: down + back, dissolving */
+            /* leaving: down + back, dissolving inside stageWrap */
             const t = Math.min(1, -d / 1.1);
             b.style.transform =
-              `translate3d(${(-t * 40).toFixed(1)}px, ${(t * 230).toFixed(1)}px, ${(-t * 320).toFixed(1)}px)` +
+              `translate3d(${(-t * (mobile ? 18 : 36)).toFixed(1)}px, ${(t * leaveY).toFixed(1)}px, ${(-t * 260).toFixed(1)}px)` +
               ` scale(${(1 - t * 0.06).toFixed(3)})`;
-            b.style.opacity = String(Math.max(0, 1 - t * 1.35));
+            b.style.opacity = String(Math.max(0, 1 - Math.max(0, t - 0.1) * 1.45));
             b.style.filter = t > 0.25 ? `blur(${((t - 0.25) * 5).toFixed(2)}px)` : "";
             b.style.zIndex = "210";
           }
@@ -129,7 +137,7 @@ export default function Experience() {
       const jump = (idx: number) => {
         const y = st.start + (idx / (n - 1)) * (st.end - st.start);
         const lenis = getLenis();
-        if (lenis) lenis.scrollTo(y, { duration: 1 });
+        if (lenis && !isMobile()) lenis.scrollTo(y, { duration: 1 });
         else window.scrollTo({ top: y, behavior: "smooth" });
       };
       const handlers: Array<[HTMLElement, () => void]> = [];
@@ -140,11 +148,12 @@ export default function Experience() {
         handlers.push([elm, h]);
       });
 
-      /* very small perspective response to the pointer */
+      /* subtle perspective response to fine pointers only */
+      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       const stage = el.querySelector<HTMLElement>(`.${styles.stage}`);
       let rx: ReturnType<typeof gsap.quickTo> | null = null;
       let ry: ReturnType<typeof gsap.quickTo> | null = null;
-      if (stage) {
+      if (stage && canHover) {
         rx = gsap.quickTo(stage, "rotationX", { duration: 1, ease: "power3.out" });
         ry = gsap.quickTo(stage, "rotationY", { duration: 1, ease: "power3.out" });
       }
@@ -155,7 +164,7 @@ export default function Experience() {
         rx?.(TILT - cy * 2.2);
         ry?.(cx * 2.6);
       };
-      el.addEventListener("pointermove", onMove);
+      if (canHover) el.addEventListener("pointermove", onMove);
 
       gsap.from(`.${styles.header} > *`, {
         y: 34,
@@ -170,24 +179,10 @@ export default function Experience() {
       return () => {
         gsap.ticker.remove(tick);
         st.kill();
-        el.removeEventListener("pointermove", onMove);
+        if (canHover) el.removeEventListener("pointermove", onMove);
         handlers.forEach(([elm, h]) => elm.removeEventListener("click", h));
         el.classList.remove(styles.deckMode);
       };
-    });
-
-    mm.add("(max-width: 1000px), (prefers-reduced-motion: reduce)", () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      gsap.utils.toArray<HTMLElement>(`.${styles.board}`).forEach((b) => {
-        gsap.from(b, {
-          y: 40,
-          autoAlpha: 0,
-          duration: 0.85,
-          ease: EASE.outExpo,
-          immediateRender: false,
-          scrollTrigger: { trigger: b, start: "top 88%" },
-        });
-      });
     });
 
     return () => mm.revert();

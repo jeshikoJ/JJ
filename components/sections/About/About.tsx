@@ -11,38 +11,43 @@ import { assetUrl } from "@/lib/site";
 const MARQUEE_ROWS = [
   {
     items: [
-      "AWS Cloud Architecture",
-      "DevOps Engineering",
-      "CI/CD Automation",
-      "Terraform & IaC",
-      "Docker Containerization",
-      "Kubernetes & Orchestration",
-      "System Reliability (SRE)",
+      "AWS (EC2 · VPC · IAM · ECS · EKS)",
+      "Azure Linux VMs & NSG",
+      "CI/CD & GitHub Actions",
+      "Jenkins & Jenkinsfile",
+      "Docker & Docker Compose",
+      "Kubernetes & Terraform",
+      "Ansible & CloudFormation",
     ],
     velocity: 34,
   },
   {
     items: [
-      "Linux Administration",
-      "Jenkins Master-Slave",
-      "GitHub Actions",
-      "Ansible Configuration",
-      "Cloud Security & IAM",
-      "VPC Segmentation",
-      "PostgreSQL Replication",
-      "Python & Django",
-      "Node.js Serverless",
+      "Linux (Ubuntu) Admin",
+      "PM2 Process Management",
+      "Prometheus & Grafana",
+      "AWS CloudWatch",
+      "Apache / Nginx Reverse Proxy",
+      "Let's Encrypt HTTPS & UFW",
+      "Python · Django · Flask",
+      "Node.js · Bash/Shell · MongoDB",
     ],
     velocity: -28,
     outline: true,
   },
 ];
 
-const METRICS = [
+const METRICS: Array<{
+  value: string;
+  count: number | null;
+  prefix?: string;
+  suffix?: string;
+  key: string;
+}> = [
   { value: "70%", count: 70, suffix: "%", key: "about.m1" },
-  { value: "40%", count: 40, suffix: "%", key: "about.m2" },
-  { value: "60%", count: 60, suffix: "%", key: "about.m3" },
-  { value: "100%", count: 100, suffix: "%", key: "about.m4" },
+  { value: "~14", count: 14, prefix: "~", suffix: "", key: "about.m2" },
+  { value: "5+", count: 5, suffix: "+", key: "about.m3" },
+  { value: "1+ yr", count: 1, suffix: "+ yr", key: "about.m4" },
 ];
 
 const BEATS = [
@@ -164,7 +169,7 @@ export default function About() {
             <div className={`${styles.sideCard} ${styles.imgCard}`}>
               <img
                 src={assetUrl("/images/portrait.jpg")}
-                alt="Jeshiko J — DevOps Engineer & Cloud Architect"
+                alt="Jeshiko J — DevOps Engineer & AWS Cloud Engineer"
                 style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "var(--radius)" }}
               />
             </div>

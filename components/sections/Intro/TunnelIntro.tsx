@@ -488,7 +488,7 @@ export default function TunnelIntro({ text = "JESHIKO J" }: { text?: string }) {
         ) : (
           <span className={styles.fallback}>{text}</span>
         )}
-        <h1 className={styles.srOnly}>{text} — DevOps Engineer &amp; Cloud Architect</h1>
+        <h1 className={styles.srOnly}>{text} — DevOps Engineer &amp; AWS Cloud Engineer</h1>
 
         <p className={styles.hint} aria-hidden="true">
           {t("intro.scroll")}

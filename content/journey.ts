@@ -13,18 +13,18 @@ export type Chapter = {
 export const CHAPTERS: Chapter[] = [
   {
     id: "foundations",
-    year: "2021 – 2025",
+    year: "2021 – May 2025",
     title: "B.E. Computer Science & Engineering",
-    place: "Bethlahem Institute of Engineering, Karungal · Kanyakumari",
+    place: "Bethlahem Institute of Engineering · Kanyakumari, Tamil Nadu",
     story:
-      "Enrolled in Bachelor of Engineering (B.E.) in Computer Science & Engineering at Bethlahem Institute of Engineering, Karungal. Built strong fundamentals in Database Management Systems, Operating Systems, Computer Networks, Data Structures, and Cloud Computing.",
-    bridge: "Core engineering fundamentals laid the foundation for practical software development and cloud architecture.",
+      "Graduated in May 2025 with a B.E. in Computer Science & Engineering from Bethlahem Institute of Engineering. Built strong foundations across Cloud Computing, Linux Administration, Database Systems, and Software Engineering.",
+    bridge: "Core systems coursework paved the way for web engineering and cloud infrastructure.",
     fr: {
       title: "B.E. Informatique & Génie Logiciel",
-      place: "Bethlahem Institute of Engineering, Karungal · Kanyakumari",
+      place: "Bethlahem Institute of Engineering · Kanyakumari, Tamil Nadu",
       story:
-        "Admission au cursus Bachelor of Engineering (B.E.) en Computer Science à Bethlahem Institute of Engineering, Karungal. Étude des bases de données, réseaux informatiques et systèmes d'exploitation.",
-      bridge: "Les bases fondamentales ont préparé le terrain pour le développement web et le cloud architecture.",
+        "Diplômé en mai 2025 d'un B.E. en Computer Science & Engineering à Bethlahem Institute of Engineering. Solides bases en Cloud Computing, Administration Linux, Bases de Données et Génie Logiciel.",
+      bridge: "Ces fondamentaux ont préparé la voie au développement web et à l'architecture cloud.",
     },
   },
   {
@@ -33,46 +33,62 @@ export const CHAPTERS: Chapter[] = [
     title: "Web Development Intern",
     place: "NoviTech R&D Pvt. Ltd.",
     story:
-      "Completed intensive Web Development Internship at NoviTech R&D Pvt. Ltd. Engineered responsive, user-centric web applications using HTML5, CSS3, and JavaScript while adhering to modern UI/UX and web standards.",
-    bridge: "Gaining hands-on web development experience highlighted the importance of automated backend and cloud hosting.",
+      "Built 5+ responsive web applications with HTML5 and CSS3 during an internship at NoviTech R&D Pvt. Ltd., following WCAG accessibility standards and clean responsive layouts.",
+    bridge: "Shipping production web apps led directly into cloud hosting and backend deployment.",
     fr: {
-      title: "Stagiaire en Développement Web",
+      title: "Stagiaire Développement Web",
       place: "NoviTech R&D Pvt. Ltd.",
       story:
-        "Stage intensif en développement web chez NoviTech R&D. Développement d'applications web réactives avec HTML5, CSS3 et JavaScript.",
-      bridge: "La pratique du développement web a démontré l'importance de l'hébergement cloud et de l'automatisation.",
+        "Développement de 5+ applications web réactives en HTML5 et CSS3 chez NoviTech R&D Pvt. Ltd., dans le respect des normes d'accessibilité WCAG.",
+      bridge: "La livraison d'applications web a naturellement mené au déploiement cloud.",
     },
   },
   {
     id: "ai-cloud",
     year: "Aug 2024 – Sep 2024",
-    title: "Artificial Intelligence & Cloud Intern",
-    place: "Crescent Infotech · Chennai",
+    title: "Artificial Intelligence Intern",
+    place: "Crescent Infotech",
     story:
-      "Artificial Intelligence Intern at Crescent Infotech. Worked across the full Software Development Life Cycle (SDLC), deploying AI applications on AWS EC2, configuring Security Groups, IAM roles, and VPC network isolation to optimize cloud reliability and operational costs by 30%.",
-    bridge: "Direct experience with AWS infrastructure cemented cloud deployment and DevOps as core specializations.",
+      "Deployed an application to AWS EC2 from requirements to production, designed database schemas and CRUD operations, and configured IAM roles, security groups, and VPC network segmentation to secure the cloud environment.",
+    bridge: "Hands-on AWS EC2, IAM, and VPC engineering locked in DevOps & Cloud as my core path.",
     fr: {
       title: "Stagiaire Intelligence Artificielle & Cloud",
-      place: "Crescent Infotech · Chennai",
+      place: "Crescent Infotech",
       story:
-        "Stage en IA chez Crescent Infotech. Déploiement d'applications IA sur AWS EC2 avec configuration de groupes de sécurité, rôles IAM et règles réseau VPC, réduisant les coûts d'exploitation de 30%.",
-      bridge: "L'expérience pratique AWS a confirmé l'ingénierie DevOps et le Cloud comme domaines d'expertise.",
+        "Déploiement d'une application sur AWS EC2 des exigences à la production, conception de schémas de bases de données et opérations CRUD, et sécurisation via rôles IAM, groupes de sécurité et segmentation VPC.",
+      bridge: "Cette expérience AWS a confirmé le DevOps et le Cloud comme spécialités principales.",
     },
   },
   {
-    id: "devops-engineer",
-    year: "Dec – Jun 2026",
-    title: "DevOps Engineer & Cloud Architect",
-    place: "DevOps & Cloud Systems Architecture",
+    id: "production-systems",
+    year: "2025 – 2026",
+    title: "Multi-Cloud Hosting & Automation Systems",
+    place: "AWS EC2 & Azure Linux Production",
     story:
-      "Architected automated AWS cloud infrastructure and end-to-end CI/CD automation pipelines using Docker, Kubernetes, Jenkins, Terraform, and Ansible to maintain 99.9% uptime and 70% faster software release cycles.",
-    bridge: "Scaling enterprise production workloads with zero-downtime releases and immutable cloud architecture.",
+      "Built and operate Bot Fleet (~14 Selenium bots under PM2 on Azure Linux VM with UFW/NSG IP allow-listing, Let's Encrypt HTTPS, and noVNC remote viewer) alongside NexaCore, a Dockerized cPanel-style hosting panel behind Apache reverse proxy with Jenkins auto-deploy.",
+    bridge: "Real production hosting, firewall hardening, and observability in daily operation.",
     fr: {
-      title: "Ingénieur DevOps & Architecte Cloud",
-      place: "Architecture DevOps & Systèmes Cloud",
+      title: "Systèmes d'Hébergement & Automatisation Multi-Cloud",
+      place: "Production AWS EC2 & Azure Linux",
       story:
-        "Conception d'infrastructures cloud AWS automatisées et pipelines CI/CD de bout en bout avec Docker, Kubernetes, Jenkins, Terraform et Ansible pour maintenir 99,9% de disponibilité.",
-      bridge: "Passage à l'échelle des charges de travail de production d'entreprise.",
+        "Conception et exploitation de Bot Fleet (~14 bots Selenium sous PM2 sur VM Linux Azure avec UFW/NSG, Let's Encrypt HTTPS et noVNC) et de NexaCore, un panel Dockerisé derrière Apache avec déploiement Jenkins.",
+      bridge: "Exploitation quotidienne en production, sécurité réseau et observabilité.",
+    },
+  },
+  {
+    id: "devops-intern",
+    year: "May 2026 – Present",
+    title: "DevOps Cloud Intern",
+    place: "Schoenen Dis LLP",
+    story:
+      "Deploying and managing applications on AWS EC2 using GitHub, Jenkins CI/CD, and Docker. Building automated build, test, containerize, and deploy pipelines triggered by GitHub webhooks while enforcing least-privilege AWS IAM, VPC, security groups, and Linux server reliability.",
+    bridge: "Bringing CI/CD automation, container parity, and cloud security to production teams.",
+    fr: {
+      title: "Stagiaire Cloud DevOps",
+      place: "Schoenen Dis LLP",
+      story:
+        "Déploiement et gestion d'applications sur AWS EC2 avec GitHub, Jenkins CI/CD et Docker. Pipelines automatisés déclenchés par webhooks GitHub et configuration AWS IAM, VPC et serveurs Linux selon le principe du moindre privilège.",
+      bridge: "Fiabilité opérationnelle, conteneurisation et sécurité cloud en production.",
     },
   },
 ];
